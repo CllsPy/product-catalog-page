@@ -1,14 +1,15 @@
-info:
+meta {
   name: getNotes
   type: http
+  seq: 0
+}
 
-http:
-  method: GET
+get {
   url: http://localhost:3001/api/notes
+  body: none
   auth: inherit
+}
 
-settings:
+settings {
   encodeUrl: true
-  timeout: 0
-  followRedirects: true
-  maxRedirects: 5
+}

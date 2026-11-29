@@ -1,9 +1,9 @@
 import Note from "../models/Note.js"
 
 
-export async function getAllNotes(req, res){
+export async function getAllNotes(_, res){
     try {
-        const notes = await Note.find();
+        const notes = await Note.find().sort({createdAt: -1});
         res.status(200).json(notes);
 
     } catch (error) {
@@ -16,7 +16,10 @@ export async function createNote(req, res){
         const newNote = await Note.create(req.body);
         res.status(201).json(newNote);
     } catch (error) {
-        res.status(500).json({ erro: error.message });
+        if(error.code === 11000){
+            return res.status(409).json({error: "this title already exists"})
+        } 
+        res.status(400).json({ erro: error.message });
     }
 }
 
@@ -32,9 +35,13 @@ export async function updateNote(req, res) {
         );
 
         if(!updateNote) return res.status(404).json({message: "Note Not Found"})
+        
         res.status(200).json("Note Updated");
 
     } catch (error) {
+        if(error.code === 11000){
+            return res.status(409).json({error: "this title already exists"})
+        }   
         res.status(500).json({ error: error.message });
     }
 
@@ -52,3 +59,4 @@ export async function deleteNote(req, res) {
     }
     
 }
+
