@@ -13,6 +13,7 @@ export async function getAllNotes(_, res){
 
 export async function createNote(req, res){
     try {
+        console.log(req.body)
         const newNote = await Note.create(req.body);
         res.status(201).json(newNote);
     } catch (error) {
